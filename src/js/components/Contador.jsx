@@ -1,30 +1,30 @@
-import { useEffect, useState } from "react";
+import React,{ useEffect, useState } from "react";
 
-const contador = () => {
-    const[ contador, setcontador] = useState()
+const Contador = () => {
 
-
+    const [Contador, setcontador] = useState(0)
 
     const aumentar = () => {
-   return setcontador(contador+1)
+   return setcontador(Contador + 1)
     };
 
     const disminuir = () => {
-        return setcontador(contador-1)
+        return setcontador(Contador - 1)
     };
 
-useEffect(() => {})
+useEffect( () => {
+console.log(`Pagina contador y tiene un valor: ${Contador}`)
+}, [Contador])
 
-return( 
-<div className="Contador">
+    return( 
+        <div className="Contador">
 
-<h1>Contador</h1>
-<h2>{contador}</h2>
-<button>aumentar</button>
-<button>disminuir</button>
-</div>
-
-);
+        <h1>Contador</h1>
+        <h2>{Contador}</h2>
+        <button onClick={aumentar}>+ aumentar</button>
+        <button onClick={disminuir}>- disminuir</button>
+        </div>
+    );
 }
 
 export default Contador;
